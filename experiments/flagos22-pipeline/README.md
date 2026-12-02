@@ -117,3 +117,21 @@ These are sandbox policy stages. They do not establish the production Weekly
 model/long-duration matrix or authorize a FlagOS official release. Local image
 config IDs are not registry manifest digests. Registry promotion must separately
 verify unchanged manifest/index digests.
+
+
+## Recorded run
+
+[Measured results and checksums](results/20261202/README.md): 82 passed test items,
+including a fresh-container repeat of 33 GPU checks. Two-rank AllReduce checks
+three sizes with three repeats each. Four local tags preserve the image config ID
+and every layer; official-stage replay is idempotent.
+
+After final-image tests, seal the files and reports, run all four gates and create
+local demo tags with:
+
+```bash
+python3 scripts/promote_local.py --root "$RUN_ROOT" \
+  --image wbavon/flagos22-demo:source-candidate
+```
+
+This command contains no registry push operation.
