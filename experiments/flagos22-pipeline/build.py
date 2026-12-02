@@ -69,7 +69,7 @@ def run(name):
         command(['python3','-m','pip','install','--no-deps',*map(str,out.glob('*.whl'))],source,env)
     elif name == 'vllm-plugin-FL':
         # Plugin packaging requires a newer setuptools than FlagGems.
-        command(['python3','-m','pip','download','--no-deps','-d',str(ROOT/'cache/build-tools'),
+        command(['python3','-m','pip','download','-d',str(ROOT/'cache/build-tools'),
                  'setuptools==80.9.0','scikit-build-core==0.11.6'],source,env)
         command(['python3','-m','pip','install','--no-index','--find-links',str(ROOT/'cache/build-tools'),
                  'setuptools==80.9.0','scikit-build-core==0.11.6'],source,env)

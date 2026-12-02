@@ -57,6 +57,7 @@ docker exec flagos22-demo-builder python3 /work/scripts/build.py FlagTree
 docker exec flagos22-demo-builder python3 /work/scripts/build.py FlagCX
 docker exec flagos22-demo-builder python3 /work/scripts/build.py FlagGems
 docker exec flagos22-demo-builder python3 /work/scripts/build.py vllm-plugin-FL
+docker exec flagos22-demo-builder bash /work/scripts/build_native_test.sh
 docker build --network=none \
   --build-arg BASE_IMAGE=harbor.baai.ac.cn/flagos-dev/flagos3-maca38@sha256:c66e2ea45e7a728e15b82fc216bc2af6588d7c2545a6d43870376792cc415a65 \
   -f "$RUN_ROOT/Containerfile" -t wbavon/flagos22-demo:source-candidate "$RUN_ROOT"
@@ -88,6 +89,15 @@ docker run --rm --name flagos22-demo-test --cpus 4 --memory 16g \
 ```
 
 ## Four-stage policy demo
+
+Run all final-image suites after checking both GPUs are available. Omit `--execute`
+to review the commands:
+
+```bash
+python3 scripts/run_tests.py --root "$RUN_ROOT" \
+  --image wbavon/flagos22-demo:source-candidate \
+  --gpu "$DEMO_GPU" --peer-gpu "$DEMO_PEER_GPU" --execute
+```
 
 Once actual artifacts and test reports have been sealed into `artifact-set.json`
 and `gate-report.json`, run the stages in order:
