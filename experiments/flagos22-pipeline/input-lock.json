@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "profile": "metax-c550-py312-maca381",
+  "release_family": "2.2",
+  "base_image": "harbor.baai.ac.cn/flagos-dev/flagos3-maca38@sha256:c66e2ea45e7a728e15b82fc216bc2af6588d7c2545a6d43870376792cc415a65",
+  "base_image_id": "sha256:702bb3fdc28acac9ef00c5305332bc3d2cde893ff5d18ea116cb5aee5939aa92",
+  "components": [
+    {
+      "name": "FlagTree",
+      "repo": "https://github.com/wbavon/flagos22-flagtree-demo.git",
+      "commit": "e54122f9d89fa257b203458fc507a262cbbae492",
+      "depends_on": [],
+      "release_ref": "0.7.0+metax3.6"
+    },
+    {
+      "name": "FlagGems",
+      "repo": "https://github.com/wbavon/flagos22-flaggems-demo.git",
+      "commit": "6ed2f39071ef85db26b7e64f0652a162f434959c",
+      "depends_on": [
+        "FlagTree"
+      ]
+    },
+    {
+      "name": "FlagCX",
+      "repo": "https://github.com/wbavon/flagos22-flagcx-demo.git",
+      "commit": "d1cf5cb9ae375198437a98622573443b363b1c44",
+      "depends_on": [],
+      "submodules": [
+        {
+          "path": "third-party/json",
+          "repo": "https://github.com/nlohmann/json.git",
+          "commit": "a0e9fb1e638cfbb5b8b556b7c51eaa81977bad48",
+          "archive": "locked-json.tar.gz"
+        },
+        {
+          "path": "third-party/googletest",
+          "repo": "https://github.com/google/googletest.git",
+          "commit": "e90fe2485641bab0d6af4500192dc503384950d1",
+          "archive": "locked-googletest.tar.gz"
+        }
+      ]
+    },
+    {
+      "name": "vllm-plugin-FL",
+      "repo": "https://github.com/wbavon/flagos22-vllm-plugin-demo.git",
+      "commit": "f1052770d3ff2666d86f46d1779648dba62b2cbc",
+      "depends_on": [
+        "FlagGems",
+        "FlagCX"
+      ]
+    }
+  ],
+  "build_jobs": 4,
+  "prebuilt_boundary": [
+    "MetaX MACA SDK",
+    "MetaX PyTorch",
+    "MetaX LLVM19 and Triton backend plugin"
+  ],
+  "prebuilt_downloads": [
+    {
+      "name": "metax-llvm19-3.8.0.6-x86_64_v0.6.0.tar.gz",
+      "url": "https://resource.flagos.net/repository/flagos-filestore/flagtree-deps/metax-llvm19-3.8.0.6-x86_64_v0.6.0.tar.gz"
+    },
+    {
+      "name": "metaxTritonPlugin-cpython3.12-x86_64_v0.6.2.tar.gz",
+      "url": "https://resource.flagos.net/repository/flagos-filestore/flagtree-deps/metaxTritonPlugin-cpython3.12-x86_64_v0.6.2.tar.gz"
+    },
+    {
+      "name": "build-deps-triton_3.6.x-linux-x64.tar.gz",
+      "url": "https://resource.flagos.net/repository/flagos-filestore/flagtree-deps/build-deps-triton_3.6.x-linux-x64.tar.gz"
+    }
+  ],
+  "build_tools": [
+    "setuptools==76.0.0",
+    "setuptools-scm==9.2.2",
+    "wheel==0.46.2",
+    "cmake==3.31.6",
+    "ninja==1.11.1.4",
+    "pybind11==3.0.1",
+    "lit==18.1.8"
+  ],
+  "plugin_build_tools": [
+    "setuptools==80.9.0",
+    "scikit-build-core==0.11.6"
+  ]
+}

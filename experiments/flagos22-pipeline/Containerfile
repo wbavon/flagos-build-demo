@@ -1,0 +1,20 @@
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+COPY wheels /opt/flagos-demo/wheels
+COPY cache/build-tools /opt/flagos-demo/deps
+COPY scripts /opt/flagos-demo/tests
+COPY input-lock.json downloads.json /opt/flagos-demo/provenance/
+RUN python3 -m pip uninstall -y triton flagtree flag-gems vllm-plugin-fl \
+ && python3 -m pip install --no-index --find-links=/opt/flagos-demo/deps \
+      packaging==26.0 SQLAlchemy==2.0.44 PyYAML==6.0.1 pytest==8.4.2 pybind11==3.0.1 \
+ && python3 -m pip install --no-index --no-deps \
+      /opt/flagos-demo/wheels/FlagTree/*.whl \
+      /opt/flagos-demo/wheels/FlagGems/*.whl \
+      /opt/flagos-demo/wheels/vllm-plugin-FL/*.whl \
+ && mkdir -p /opt/flagos-demo/lib \
+ && cp /opt/flagos-demo/wheels/FlagCX/libflagcx.so /opt/flagos-demo/lib/ \
+ && python3 -m pip list --format=json > /opt/flagos-demo/provenance/packages.json
+LABEL org.opencontainers.image.title="FlagOS 2.2 isolated source-build experiment"
+LABEL io.flagos.demo.scope="metax-source-components-and-local-gates"
+WORKDIR /opt/flagos-demo
+ENTRYPOINT ["/bin/bash"]

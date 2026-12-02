@@ -1,0 +1,31 @@
+flowchart TB
+  PR[模块 PR / 兼容性变更] --> CI[CI Build<br/>候选提交 + 已知通过的依赖组合]
+  CI --> MERGE[模块合入]
+  MERGE --> LOCK[版本编排层<br/>冻结 Input Lock / 解析依赖 DAG]
+  TIMER[每日定时 / 发布分支 / 热修复] --> LOCK
+  LOCK --> BUILD[build-infra<br/>源码 wheels / FlagCX 库 / base-runtime-app 镜像]
+  BUILD --> ART[Artifact Set<br/>wheel SHA256 + 镜像 digest + 完整源码版本]
+  ART --> DAILY[Daily Build<br/>模块集成 + 核心模型用例]
+  DAILY --> WEEKLY[Weekly Build<br/>选择同一套 Daily 产物<br/>扩展 SVT / 性能 / 稳定性]
+  WEEKLY --> RC[Official Build · RC<br/>冻结发布清单 / 安装升级 / 发布验收]
+  RC --> GA[Official Release<br/>通过的 RC 原样发布]
+  FLAGCI[FlagCICD<br/>Runner / 容器执行 / 模块测试] --> CI
+  FLAGCI --> DAILY
+  SVT[FlagSVT + FlagSVTCenter<br/>Plan / Suite / Case<br/>硬件执行与结果汇总] --> DAILY
+  SVT --> WEEKLY
+  SVT --> RC
+  DAILY --> EVIDENCE[Gate Record<br/>产物 ID / 测试版本 / 硬件 / 覆盖 / 结果]
+  WEEKLY --> EVIDENCE
+  RC --> EVIDENCE
+  EVIDENCE --> GATE{所需门禁齐全且通过}
+  GATE --> CHANNEL[更新候选 / Weekly / Stable 渠道指针]
+  GA --> CHANNEL
+  ART --> INFO[BuildInfo<br/>构建事实 / 组件 / 兼容矩阵 / 发布目录]
+  CHANNEL --> INFO
+  style LOCK fill:#e7eaff,stroke:#5261c7
+  style ART fill:#e7eaff,stroke:#5261c7
+  style EVIDENCE fill:#e7eaff,stroke:#5261c7
+  style FLAGCI fill:#e6f4ec,stroke:#288254
+  style SVT fill:#e6f4ec,stroke:#288254
+  style BUILD fill:#e6f4ec,stroke:#288254
+  style INFO fill:#e6f4ec,stroke:#288254
