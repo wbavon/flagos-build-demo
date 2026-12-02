@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "profile": "metax-c550-py312-maca381",
+  "profile": "metax-c550-ubuntu2404-py312-maca3813",
   "release_family": "2.2",
   "base_image": "harbor.baai.ac.cn/flagos-dev/flagos3-maca38@sha256:c66e2ea45e7a728e15b82fc216bc2af6588d7c2545a6d43870376792cc415a65",
   "base_image_id": "sha256:702bb3fdc28acac9ef00c5305332bc3d2cde893ff5d18ea116cb5aee5939aa92",
@@ -10,7 +10,13 @@
       "repo": "https://github.com/wbavon/flagos22-flagtree-demo.git",
       "commit": "e54122f9d89fa257b203458fc507a262cbbae492",
       "depends_on": [],
-      "release_ref": "0.7.0+metax3.6"
+      "release_ref": "0.7.0+metax3.6",
+      "patches": [
+        {
+          "path": "scripts/metax-tablegen.patch",
+          "sha256": "1ffffb85fdfc0f5e242681364f7869b8b12fc353123b3446ba15f20be4d4d067"
+        }
+      ]
     },
     {
       "name": "FlagGems",
@@ -82,5 +88,14 @@
   "plugin_build_tools": [
     "setuptools==80.9.0",
     "scikit-build-core==0.11.6"
-  ]
+  ],
+  "environment": {
+    "os": "Ubuntu 24.04",
+    "glibc": "2.39",
+    "python": "3.12.11",
+    "torch": "2.10.0+metax3.8.1.0",
+    "sdk": "3.8.1.3",
+    "host_driver_observed": "3.3.12",
+    "cpu_arch": "x86_64"
+  }
 }

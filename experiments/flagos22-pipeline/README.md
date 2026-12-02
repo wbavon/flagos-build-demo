@@ -9,7 +9,8 @@ The profile rebuilds FlagTree, FlagGems, FlagCX and vLLM-plugin-FL from pinned
 source. MetaX SDK, vendor PyTorch, LLVM and the proprietary Triton backend plugin
 remain external binary inputs. FlagGems is packaged from Python/Triton source;
 its kernels are JIT-compiled during GPU tests. The non-CUDA vLLM plugin is a
-Python wheel. This is not a complete source rebuild of the vendor software stack.
+Python wheel. The image profile uses Ubuntu 24.04 / glibc 2.39; its native wheels
+are not certified for an Ubuntu 22.04 host environment. This is not a complete source rebuild of the vendor software stack.
 
 ## Files
 
@@ -18,6 +19,7 @@ Python wheel. This is not a complete source rebuild of the vendor software stack
 - `bootstrap.sh`, `build.py`: native build tools and per-component recipes.
 - `Containerfile`: an experiment image containing the newly built artifacts.
 - `test_gpu.py`: actual JIT compilation and direct FlagGems kernels against CPU references.
+- `test_allreduce.cpp`: two-rank FlagCX AllReduce with elementwise correctness checks.
 - `pipeline.py`, `test_pipeline.py`: four-stage local gates and negative tests.
 - `adapters.py`: offline BuildInfo/SVT contract examples; no HTTP calls.
 - `docs/architecture.mmd`: proposed platform architecture.
@@ -33,6 +35,9 @@ The tests reject missing/zero/skipped/failed gates, wrong candidates or hardware
 profiles, outdated evidence, altered artifacts, floating refs and stage skips.
 Promotion replay is idempotent. The demo uses a single writer and local files;
 production needs authenticated runners, signatures and transactional publication.
+
+`python3 run_builds.py` prints the dependency order. Adding
+`--container <flagos22-demo-builder>` executes that order in the named sandbox.
 
 ## Source build on a MetaX host
 
@@ -63,6 +68,10 @@ The experiment image retains the vendor development base, so it is intentionally
 larger than a production runtime image. Production should reuse build-infra's
 separate builder/runtime packaging.
 
+The 2.2 MetaX source snapshot needs `metax-tablegen.patch` to declare the generated
+McTLE headers as a dependency of TritonGPUIR. Its checksum is recorded in the lock;
+the upstream repository is unchanged. Keep this patch under `scripts/`.
+
 ## GPU test
 
 Confirm the selected GPU is unused before starting. Set both visibility variables
@@ -89,6 +98,10 @@ python3 scripts/pipeline.py --root "$RUN_ROOT" daily
 python3 scripts/pipeline.py --root "$RUN_ROOT" weekly
 python3 scripts/pipeline.py --root "$RUN_ROOT" official
 ```
+
+`seal_run.py --root "$RUN_ROOT" --image-id <full-image-config-id>` creates these
+objects from the wheels, resolved downloads and actual `results/{unit,gpu,repeat,communication,install}.xml`
+JUnit reports. Run every suite against the final image before sealing.
 
 These are sandbox policy stages. They do not establish the production Weekly
 model/long-duration matrix or authorize a FlagOS official release. Local image

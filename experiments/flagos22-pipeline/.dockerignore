@@ -1,0 +1,7 @@
+sources
+logs
+results
+cache/*.tar.gz*
+cache/native-tools
+**/__pycache__
+**/.pytest_cache

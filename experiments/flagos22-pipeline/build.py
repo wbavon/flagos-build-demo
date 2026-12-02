@@ -34,6 +34,9 @@ def run(name):
     out = ROOT / 'wheels' / name
     out.mkdir(exist_ok=True)
     if name == 'FlagTree':
+        cmake_file=source/'third_party/metax/lib/Dialect/TritonGPU/IR/CMakeLists.txt'
+        if '  McTleTableGen\n' not in cmake_file.read_text():
+            command(['patch','-p1','-i',str(ROOT/'scripts/metax-tablegen.patch')],source,env)
         (Path('/root/.flagtree/metax')).mkdir(parents=True, exist_ok=True)
         for f in LOCK['prebuilt_downloads']:
             target = '/root/.triton' if f['name'].startswith('build-deps') else '/root/.flagtree/metax'

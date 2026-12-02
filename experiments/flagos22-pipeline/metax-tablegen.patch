@@ -1,0 +1,10 @@
+--- a/third_party/metax/lib/Dialect/TritonGPU/IR/CMakeLists.txt
++++ b/third_party/metax/lib/Dialect/TritonGPU/IR/CMakeLists.txt
+@@ -5,6 +5,7 @@
+   Types.cpp
+ 
+   DEPENDS
++  McTleTableGen
+   TritonGPUCTAAttrIncGen
+   TritonGPUTableGen
+   TritonGPUAttrDefsIncGen

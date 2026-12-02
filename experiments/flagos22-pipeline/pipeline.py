@@ -9,7 +9,8 @@ import re
 
 STAGES = ('ci', 'daily', 'weekly', 'official')
 POLICY = {'ci': ['unit'], 'daily': ['unit', 'gpu'],
-          'weekly': ['unit', 'gpu', 'repeat'], 'official': ['unit', 'gpu', 'repeat', 'install']}
+          'weekly': ['unit', 'gpu', 'repeat', 'communication'],
+          'official': ['unit', 'gpu', 'repeat', 'communication', 'install']}
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',',':')).encode()).hexdigest()
