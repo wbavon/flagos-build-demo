@@ -1,0 +1,13 @@
+{
+  "component": "vllm-plugin-FL",
+  "source_commit": "f1052770d3ff2666d86f46d1779648dba62b2cbc",
+  "seconds": 5.14,
+  "files": [
+    {
+      "path": "wheels/vllm-plugin-FL/vllm_plugin_fl-0.3.0-py3-none-any.whl",
+      "sha256": "79e152a983666aa90c86cee9c9d0717fd88295dc5eae36ba0776e19aa81153dd",
+      "size": 563758
+    }
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,13 @@
+{
+  "component": "FlagGems",
+  "source_commit": "6ed2f39071ef85db26b7e64f0652a162f434959c",
+  "seconds": 11.64,
+  "files": [
+    {
+      "path": "wheels/FlagGems/flag_gems-5.4.0-py3-none-any.whl",
+      "sha256": "2a9c28db9ed3043639ffce316b88c8b50f34ab634d7bd8f038dd028f49019766",
+      "size": 9274041
+    }
+  ],
+  "status": "passed"
+}

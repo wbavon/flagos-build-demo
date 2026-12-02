@@ -1,0 +1,13 @@
+{
+  "component": "FlagTree",
+  "source_commit": "e54122f9d89fa257b203458fc507a262cbbae492",
+  "seconds": 793.49,
+  "files": [
+    {
+      "path": "wheels/FlagTree/flagtree-0.7.0+metax3.6-cp312-cp312-linux_x86_64.whl",
+      "sha256": "3aae27ff3d8c60819b7ee6fb017fa08f31eb41b5971f03cc242f3bf33cc0b288",
+      "size": 206936606
+    }
+  ],
+  "status": "passed"
+}

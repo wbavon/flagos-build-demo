@@ -1,0 +1,57 @@
+{
+  "artifact_set_id": "b2486179a70dc50c0017a8163f7a22e2d17fa2c93839d932a971d98abfa1be22",
+  "suites": {
+    "unit": {
+      "status": "passed",
+      "passed": 9,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "evidence_sha256": "383a43cbb416f58ad71b0e75da856914df16aec6683f3ad8ab3e6cb156ed8e55",
+      "evidence_path": "results/unit.xml"
+    },
+    "gpu": {
+      "status": "passed",
+      "passed": 33,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "evidence_sha256": "f1bf7c5be858b8bbe9ddf920d5d85d745c353234118083ee879701d8a6dd7224",
+      "evidence_path": "results/gpu.xml"
+    },
+    "repeat": {
+      "status": "passed",
+      "passed": 33,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "evidence_sha256": "5d8dc450390a934baee6335232100b7f06da95e20cf4bdb2a9918e4876275a8d",
+      "evidence_path": "results/repeat.xml"
+    },
+    "communication": {
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "evidence_sha256": "92b9054646b499bde40a976afd9a0e4102def455e4c2124c6b0992817ea67b41",
+      "evidence_path": "results/communication.xml"
+    },
+    "install": {
+      "status": "passed",
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "evidence_sha256": "98c8d9c7b9d01dd16c341d3b109c4344d6dc5ef69458557854e7421a12a80080",
+      "evidence_path": "results/install.xml"
+    }
+  }
+}
+{
+  "artifact_set_id": "b2486179a70dc50c0017a8163f7a22e2d17fa2c93839d932a971d98abfa1be22",
+  "image_config_id": "sha256:ff831c90e710ec75f6ff41c3d7f7908e78c80967e92ce1c5aca1f280ee692e35",
+  "four_local_tags_preserve_config_and_layers": true,
+  "official_replay_idempotent": true,
+  "registry_push": false
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "lock_id": "8378c4dd7e62b958d6507d387fdb35f047c55a15cbd6278617724cd7f56f2afe",
+  "profile": "metax-c550-ubuntu2404-py312-maca3813",
+  "files": [
+    {
+      "path": "wheels/FlagCX/libflagcx.so",
+      "sha256": "cc1091c024a8060c810e31fb6d8ac6ceccd1f251d2c74c0cc23aa4d087554a5f",
+      "size": 19993048
+    },
+    {
+      "path": "wheels/FlagGems/flag_gems-5.4.0-py3-none-any.whl",
+      "sha256": "2a9c28db9ed3043639ffce316b88c8b50f34ab634d7bd8f038dd028f49019766",
+      "size": 9274041
+    },
+    {
+      "path": "wheels/FlagTree/flagtree-0.7.0+metax3.6-cp312-cp312-linux_x86_64.whl",
+      "sha256": "3aae27ff3d8c60819b7ee6fb017fa08f31eb41b5971f03cc242f3bf33cc0b288",
+      "size": 206936606
+    },
+    {
+      "path": "wheels/vllm-plugin-FL/vllm_plugin_fl-0.3.0-py3-none-any.whl",
+      "sha256": "79e152a983666aa90c86cee9c9d0717fd88295dc5eae36ba0776e19aa81153dd",
+      "size": 563758
+    }
+  ],
+  "image_config_id": "sha256:ff831c90e710ec75f6ff41c3d7f7908e78c80967e92ce1c5aca1f280ee692e35",
+  "scope": "isolated-demo",
+  "artifact_set_id": "b2486179a70dc50c0017a8163f7a22e2d17fa2c93839d932a971d98abfa1be22"
+}

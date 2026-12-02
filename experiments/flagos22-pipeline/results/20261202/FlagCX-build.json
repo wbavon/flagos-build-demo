@@ -1,0 +1,13 @@
+{
+  "component": "FlagCX",
+  "source_commit": "d1cf5cb9ae375198437a98622573443b363b1c44",
+  "seconds": 21.85,
+  "files": [
+    {
+      "path": "wheels/FlagCX/libflagcx.so",
+      "sha256": "cc1091c024a8060c810e31fb6d8ac6ceccd1f251d2c74c0cc23aa4d087554a5f",
+      "size": 19993048
+    }
+  ],
+  "status": "passed"
+}

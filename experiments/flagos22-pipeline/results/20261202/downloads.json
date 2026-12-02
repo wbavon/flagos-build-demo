@@ -1,0 +1,44 @@
+[
+  {
+    "name": "metax-llvm19-3.8.0.6-x86_64_v0.6.0.tar.gz",
+    "url": "https://resource.flagos.net/repository/flagos-filestore/flagtree-deps/metax-llvm19-3.8.0.6-x86_64_v0.6.0.tar.gz",
+    "sha256": "303989686cce6b0dc7a7bcabd370e9e5a00084f4ecf823b72a2bdd240dfd5382",
+    "size": 1317607827
+  },
+  {
+    "name": "metaxTritonPlugin-cpython3.12-x86_64_v0.6.2.tar.gz",
+    "url": "https://resource.flagos.net/repository/flagos-filestore/flagtree-deps/metaxTritonPlugin-cpython3.12-x86_64_v0.6.2.tar.gz",
+    "sha256": "f20dddf8474d8dac3304b6b55ce8ca458b8fc3fc4309315757530f1e8f181e11",
+    "size": 134773935
+  },
+  {
+    "name": "build-deps-triton_3.6.x-linux-x64.tar.gz",
+    "url": "https://resource.flagos.net/repository/flagos-filestore/flagtree-deps/build-deps-triton_3.6.x-linux-x64.tar.gz",
+    "sha256": "4e18e3b7cd51df800e9145215832e3a5615285716cc5429d031bef83f6243ca7",
+    "size": 385664124
+  },
+  {
+    "name": "FlagTree.tar.gz",
+    "url": "https://codeload.github.com/wbavon/flagos22-flagtree-demo/tar.gz/e54122f9d89fa257b203458fc507a262cbbae492",
+    "sha256": "86d17111ba6a44aa41a92f7a5ade7ff8c7453c76cc3189d97a47ec8096a58477",
+    "size": 22255682
+  },
+  {
+    "name": "FlagGems.tar.gz",
+    "url": "https://codeload.github.com/wbavon/flagos22-flaggems-demo/tar.gz/6ed2f39071ef85db26b7e64f0652a162f434959c",
+    "sha256": "5861d071f14aee852fcc4db0a1d5ab9ee8c9ed6365c9ba6fa1ca7b77727198ce",
+    "size": 11908462
+  },
+  {
+    "name": "FlagCX.tar.gz",
+    "url": "https://codeload.github.com/wbavon/flagos22-flagcx-demo/tar.gz/d1cf5cb9ae375198437a98622573443b363b1c44",
+    "sha256": "2b6f286f9e176e602caa61987ce2aa58a9783e09ccda752ecab4e9540a4fa601",
+    "size": 4169122
+  },
+  {
+    "name": "vllm-plugin-FL.tar.gz",
+    "url": "https://codeload.github.com/wbavon/flagos22-vllm-plugin-demo/tar.gz/f1052770d3ff2666d86f46d1779648dba62b2cbc",
+    "sha256": "f89702b813c36f558a8c87a35191f84cc0fb9e8f707c00598347314cccf40ba4",
+    "size": 635125
+  }
+]

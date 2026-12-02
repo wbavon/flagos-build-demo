@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "profile": "metax-c550-ubuntu2404-py312-maca3813",
+  "release_family": "2.2",
+  "base_image": "harbor.baai.ac.cn/flagos-dev/flagos3-maca38@sha256:c66e2ea45e7a728e15b82fc216bc2af6588d7c2545a6d43870376792cc415a65",
+  "base_image_id": "sha256:702bb3fdc28acac9ef00c5305332bc3d2cde893ff5d18ea116cb5aee5939aa92",
+  "components": [
+    {
+      "name": "FlagTree",
+      "repo": "https://github.com/wbavon/flagos22-flagtree-demo.git",
+      "commit": "e54122f9d89fa257b203458fc507a262cbbae492",
+      "depends_on": [],
+      "release_ref": "0.7.0+metax3.6",
+      "patches": [
+        {
+          "path": "scripts/metax-tablegen.patch",
+          "sha256": "1ffffb85fdfc0f5e242681364f7869b8b12fc353123b3446ba15f20be4d4d067"
+        }
+      ]
+    },
+    {
+      "name": "FlagGems",
+      "repo": "https://github.com/wbavon/flagos22-flaggems-demo.git",
+      "commit": "6ed2f39071ef85db26b7e64f0652a162f434959c",
+      "depends_on": [
+        "FlagTree"
+      ]
+    },
+    {
+      "name": "FlagCX",
+      "repo": "https://github.com/wbavon/flagos22-flagcx-demo.git",
+      "commit": "d1cf5cb9ae375198437a98622573443b363b1c44",
+      "depends_on": [],
+      "submodules": [
+        {
+          "path": "third-party/json",
+          "repo": "https://github.com/nlohmann/json.git",
+          "commit": "a0e9fb1e638cfbb5b8b556b7c51eaa81977bad48",
+          "archive": "locked-json.tar.gz"
+        },
+        {
+          "path": "third-party/googletest",
+          "repo": "https://github.com/google/googletest.git",
+          "commit": "e90fe2485641bab0d6af4500192dc503384950d1",
+          "archive": "locked-googletest.tar.gz"
+        }
+      ]
+    },
+    {
+      "name": "vllm-plugin-FL",
+      "repo": "https://github.com/wbavon/flagos22-vllm-plugin-demo.git",
+      "commit": "f1052770d3ff2666d86f46d1779648dba62b2cbc",
+      "depends_on": [
+        "FlagGems",
+        "FlagCX"
+      ]
+    }
+  ],
+  "build_jobs": 4,
+  "prebuilt_boundary": [
+    "MetaX MACA SDK",
+    "MetaX PyTorch",
+    "MetaX LLVM19 and Triton backend plugin"
+  ],
+  "prebuilt_downloads": [
+    {
+      "name": "metax-llvm19-3.8.0.6-x86_64_v0.6.0.tar.gz",
+      "url": "https://resource.flagos.net/repository/flagos-filestore/flagtree-deps/metax-llvm19-3.8.0.6-x86_64_v0.6.0.tar.gz"
+    },
+    {
+      "name": "metaxTritonPlugin-cpython3.12-x86_64_v0.6.2.tar.gz",
+      "url": "https://resource.flagos.net/repository/flagos-filestore/flagtree-deps/metaxTritonPlugin-cpython3.12-x86_64_v0.6.2.tar.gz"
+    },
+    {
+      "name": "build-deps-triton_3.6.x-linux-x64.tar.gz",
+      "url": "https://resource.flagos.net/repository/flagos-filestore/flagtree-deps/build-deps-triton_3.6.x-linux-x64.tar.gz"
+    }
+  ],
+  "build_tools": [
+    "setuptools==76.0.0",
+    "setuptools-scm==9.2.2",
+    "wheel==0.46.2",
+    "cmake==3.31.6",
+    "ninja==1.11.1.4",
+    "pybind11==3.0.1",
+    "lit==18.1.8"
+  ],
+  "plugin_build_tools": [
+    "setuptools==80.9.0",
+    "scikit-build-core==0.11.6"
+  ],
+  "environment": {
+    "os": "Ubuntu 24.04",
+    "glibc": "2.39",
+    "python": "3.12.11",
+    "torch": "2.10.0+metax3.8.1.0",
+    "sdk": "3.8.1.3",
+    "host_driver_observed": "3.3.12",
+    "cpu_arch": "x86_64"
+  },
+  "resolved_inputs": [
+    {
+      "path": "cache/FlagCX.tar.gz",
+      "sha256": "2b6f286f9e176e602caa61987ce2aa58a9783e09ccda752ecab4e9540a4fa601"
+    },
+    {
+      "path": "cache/FlagGems.tar.gz",
+      "sha256": "5861d071f14aee852fcc4db0a1d5ab9ee8c9ed6365c9ba6fa1ca7b77727198ce"
+    },
+    {
+      "path": "cache/FlagTree.tar.gz",
+      "sha256": "86d17111ba6a44aa41a92f7a5ade7ff8c7453c76cc3189d97a47ec8096a58477"
+    },
+    {
+      "path": "cache/build-deps-triton_3.6.x-linux-x64.tar.gz",
+      "sha256": "4e18e3b7cd51df800e9145215832e3a5615285716cc5429d031bef83f6243ca7"
+    },
+    {
+      "path": "cache/build-tools/PyYAML-6.0.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "6c22bec3fbe2524cde73d7ada88f6566758a8f7227bfbf93a408a9d86bcc12a0"
+    },
+    {
+      "path": "cache/build-tools/cmake-3.31.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "1c8b05df0602365da91ee6a3336fe57525b137706c4ab5675498f662ae1dbcec"
+    },
+    {
+      "path": "cache/build-tools/greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "975736b002ed080d124cf81a79cb7e05cb26d6b3f5c7a7b651c0fcce70353aa1"
+    },
+    {
+      "path": "cache/build-tools/iniconfig-2.3.1-py3-none-any.whl",
+      "sha256": "9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7"
+    },
+    {
+      "path": "cache/build-tools/lit-18.1.8-py3-none-any.whl",
+      "sha256": "a873ff7acd76e746368da32eb7355625e2e55a2baaab884c9cc130f2ee0300f7"
+    },
+    {
+      "path": "cache/build-tools/ninja-1.11.1.4-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.whl",
+      "sha256": "096487995473320de7f65d622c3f1d16c3ad174797602218ca8c967f51ec38a0"
+    },
+    {
+      "path": "cache/build-tools/packaging-26.0-py3-none-any.whl",
+      "sha256": "b36f1fef9334a5588b4166f8bcd26a14e521f2b55e6b9de3aaa80d3ff7a37529"
+    },
+    {
+      "path": "cache/build-tools/packaging-26.4-py3-none-any.whl",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+      "path": "cache/build-tools/pathspec-1.1.1-py3-none-any.whl",
+      "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189"
+    },
+    {
+      "path": "cache/build-tools/pluggy-1.7.0-py3-none-any.whl",
+      "sha256": "7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec"
+    },
+    {
+      "path": "cache/build-tools/pybind11-3.0.1-py3-none-any.whl",
+      "sha256": "aa8f0aa6e0a94d3b64adfc38f560f33f15e589be2175e103c0a33c6bce55ee89"
+    },
+    {
+      "path": "cache/build-tools/pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+    },
+    {
+      "path": "cache/build-tools/pytest-8.4.2-py3-none-any.whl",
+      "sha256": "872f880de3fc3a5bdc88a11b39c9710c3497a547cfa9320bc3c5e62fbf272e79"
+    },
+    {
+      "path": "cache/build-tools/scikit_build_core-0.11.6-py3-none-any.whl",
+      "sha256": "ce6d8fe64e6b4c759ea0fb95d2f8a68f60d2df31c2989838633b8ec930736360"
+    },
+    {
+      "path": "cache/build-tools/setuptools-76.0.0-py3-none-any.whl",
+      "sha256": "199466a166ff664970d0ee145839f5582cb9bca7a0a3a2e795b6a9cb2308e9c6"
+    },
+    {
+      "path": "cache/build-tools/setuptools-80.9.0-py3-none-any.whl",
+      "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922"
+    },
+    {
+      "path": "cache/build-tools/setuptools_scm-9.2.2-py3-none-any.whl",
+      "sha256": "30e8f84d2ab1ba7cb0e653429b179395d0c33775d54807fc5f1dd6671801aef7"
+    },
+    {
+      "path": "cache/build-tools/sqlalchemy-2.0.44-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "119dc41e7a7defcefc57189cfa0e61b1bf9c228211aba432b53fb71ef367fda1"
+    },
+    {
+      "path": "cache/build-tools/typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "path": "cache/build-tools/wheel-0.46.2-py3-none-any.whl",
+      "sha256": "33ae60725d69eaa249bc1982e739943c23b34b58d51f1cb6253453773aca6e65"
+    },
+    {
+      "path": "cache/locked-googletest.tar.gz",
+      "sha256": "75bfc7c1fd2eecf8dafeaee71836348941b422e9eee0a10493c68514cad81c8f"
+    },
+    {
+      "path": "cache/locked-json.tar.gz",
+      "sha256": "ef6eed4de951a98378f09631285625b174e04088ef5335c1ee3d1310a8334d0e"
+    },
+    {
+      "path": "cache/metax-llvm19-3.8.0.6-x86_64_v0.6.0.tar.gz",
+      "sha256": "303989686cce6b0dc7a7bcabd370e9e5a00084f4ecf823b72a2bdd240dfd5382"
+    },
+    {
+      "path": "cache/metaxTritonPlugin-cpython3.12-x86_64_v0.6.2.tar.gz",
+      "sha256": "f20dddf8474d8dac3304b6b55ce8ca458b8fc3fc4309315757530f1e8f181e11"
+    },
+    {
+      "path": "cache/native-tools/icu-devtools_74.2-1ubuntu3.2_amd64.deb",
+      "sha256": "ccebe5969288b366bbb599cc45ae9c7b987829b081b0dc09ea5354540926eec8"
+    },
+    {
+      "path": "cache/native-tools/libicu-dev_74.2-1ubuntu3.2_amd64.deb",
+      "sha256": "9bf03f0d905bb2d35894eb6479ef5293dd1d391200f7e73e2c905adb9ac77d5f"
+    },
+    {
+      "path": "cache/native-tools/libicu74_74.2-1ubuntu3.2_amd64.deb",
+      "sha256": "1a4465788cd7b4dc9ebb48d1111794c00d3404c3a25c4b899c909258f95e1f8b"
+    },
+    {
+      "path": "cache/native-tools/libxml2-dev_2.9.14+dfsg-1.3ubuntu3.10_amd64.deb",
+      "sha256": "4cf2446fb0d658e26791f308effc29f8c21befa6460003550f4fa9996d28d3ee"
+    },
+    {
+      "path": "cache/native-tools/libxml2_2.9.14+dfsg-1.3ubuntu3.10_amd64.deb",
+      "sha256": "c5a065f85c1e6f605741e365e40cad71c3ceb0e85e2791400bd35b8896e12ad1"
+    },
+    {
+      "path": "cache/native-tools/zlib1g-dev_1%3a1.3.dfsg-3.1ubuntu2.3_amd64.deb",
+      "sha256": "419902a649e1078f24596cdf31ced9c839519828790f59888056fcdcd58e8a28"
+    },
+    {
+      "path": "cache/native-tools/zlib1g_1%3a1.3.dfsg-3.1ubuntu2.3_amd64.deb",
+      "sha256": "376249c8de139568221dbb242318cc8cb8f02299e3a62b7432948e1754fbddf9"
+    },
+    {
+      "path": "cache/vllm-plugin-FL.tar.gz",
+      "sha256": "f89702b813c36f558a8c87a35191f84cc0fb9e8f707c00598347314cccf40ba4"
+    },
+    {
+      "path": "scripts/adapters.py",
+      "sha256": "1bf7b39c674f5a47df7d24d92e9af0d9ea9c4fa67209625c403725b9469601ad"
+    },
+    {
+      "path": "scripts/bootstrap.sh",
+      "sha256": "3fba9a92a8689ace2fbfb7eaaff4881eec20822169582c5a2c8177c3e10d9924"
+    },
+    {
+      "path": "scripts/build.py",
+      "sha256": "eefb5ca689bdf152d6ebd729ac8846d392ea176888c5c649027190fc8786d6ee"
+    },
+    {
+      "path": "scripts/build_native_test.sh",
+      "sha256": "f90e95a1c119884547c1d6f0125bda29f349bb4b00fbaaaf6d655ab9ba4d9da7"
+    },
+    {
+      "path": "scripts/metax-tablegen.patch",
+      "sha256": "1ffffb85fdfc0f5e242681364f7869b8b12fc353123b3446ba15f20be4d4d067"
+    },
+    {
+      "path": "scripts/pipeline.py",
+      "sha256": "e34a07224038b64dd1dae7aaf71eb832f0d3bf62481459cf637c28be6789f5f4"
+    },
+    {
+      "path": "scripts/prepare.py",
+      "sha256": "3b90c11a2b688105f78e1e0cc3a9b037d034b7a5ef5174f4ceb42c54d8562f06"
+    },
+    {
+      "path": "scripts/promote_local.py",
+      "sha256": "fbbae057809be66b3080aba1e55cc7e8a3fcc32b679ea06e0b2d9708d4035456"
+    },
+    {
+      "path": "scripts/run_builds.py",
+      "sha256": "154fa8966217cc50ead6b0471133bcd8ef8bd8d47b8321b2f6f7bec391389213"
+    },
+    {
+      "path": "scripts/run_tests.py",
+      "sha256": "9842f8e5d4c22a49ef988f832cc23dbd8ae1a36ee72368ba14d3f85b36c5879b"
+    },
+    {
+      "path": "scripts/seal_run.py",
+      "sha256": "d1bd06cfe58c55ea41c512a004da69a928d8b3c38ccfa8326fb588a06d840dcf"
+    },
+    {
+      "path": "scripts/test_allreduce",
+      "sha256": "fb4c9c94d667281fd722957c10b33b5f638ce397081be3c10278a6071e6153b8"
+    },
+    {
+      "path": "scripts/test_allreduce.cpp",
+      "sha256": "176d23df9ea4c19a6fdb1936afdb24a430a5381b900acab3318ae6e02c28106a"
+    },
+    {
+      "path": "scripts/test_communication.py",
+      "sha256": "595d3a01bb3ec7d1b886fb0a5013f85b20907050cf00dc80678b18c93612e6d9"
+    },
+    {
+      "path": "scripts/test_gpu.py",
+      "sha256": "86f273ebbf2189b470c9c302fa4525eb1a919316ca85dfa076a0bcb6092f4e18"
+    },
+    {
+      "path": "scripts/test_install.py",
+      "sha256": "eabcd329ce26f014e70a2f8f761f09a731839dda8cbc44244c703b1fa118a33f"
+    },
+    {
+      "path": "scripts/test_pipeline.py",
+      "sha256": "9d6f12ff6732535a4aa2f9dba203898ae478ad027161db1fbf7ed4a6c3dd020a"
+    }
+  ]
+}

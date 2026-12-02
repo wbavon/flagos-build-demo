@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.11, pytest-8.4.2, pluggy-1.6.0 -- /opt/conda/bin/python3
+cachedir: .pytest_cache
+rootdir: /opt/flagos-demo
+collecting ... collected 1 item
+
+tests/test_communication.py::test_two_rank_allreduce PASS allreduce ranks=2 count=1 repeats=3
+PASS allreduce ranks=2 count=257 repeats=3
+PASS allreduce ranks=2 count=65536 repeats=3
+
+PASSED
+
+---------------- generated xml file: /results/communication.xml ----------------
+============================== 1 passed in 1.02s ===============================
